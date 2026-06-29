@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: hf-model-server
+Version: 0.1.0
+Summary: A CLI utility to dynamically serve local Hugging Face models using transformers_cli.
+Author-email: Your Name <your.email@example.com>
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: pillow
+Requires-Dist: requests
+Requires-Dist: huggingface_hub>=0.20.0
+Requires-Dist: transformers[serving]
+Requires-Dist: torch>=2.7.0
+Requires-Dist: torchvision
+Requires-Dist: bitsandbytes

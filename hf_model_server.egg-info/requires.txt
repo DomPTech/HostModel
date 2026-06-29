@@ -1,0 +1,7 @@
+pillow
+requests
+huggingface_hub>=0.20.0
+transformers[serving]
+torch>=2.7.0
+torchvision
+bitsandbytes

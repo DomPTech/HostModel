@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hf-model-server"
+version = "0.1.0"
+description = "A CLI utility to dynamically serve local Hugging Face models using transformers_cli."
+readme = "README.md"
+requires-python = ">=3.9"
+
+dependencies = [
+    "pillow",
+    "requests",
+    "huggingface_hub>=0.20.0",
+    "transformers[serving]",
+    "torch>=2.7.0",
+    "torchvision",
+    "bitsandbytes",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32'" }
+]
+torchvision = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32'" }
+]
+
+[tool.setuptools]
+py-modules = ["host", "connect"]
+
+[project.scripts]
+serve-model = "server:main"
